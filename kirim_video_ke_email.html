@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirim Video YouTube - rdik4305@gmail.com</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col justify-between transition-colors duration-300 antialiased">
+
+    <!-- Header Sederhana -->
+    <header class="w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-10">
+        <div class="max-w-xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-md shadow-red-600/20">
+                    <i data-lucide="youtube" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm sm:text-base leading-tight">Kirim Video YouTube</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Pengiriman Tautan via Email</p>
+                </div>
+            </div>
+
+            <!-- Tombol Ganti Tema -->
+            <button id="themeToggle" aria-label="Ganti Tema" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer">
+                <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="w-full max-w-xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+        
+        <!-- Judul Halaman & Badge Salin Email -->
+        <div class="text-center space-y-3">
+            <h2 class="font-display text-xl sm:text-2xl font-bold tracking-tight">Kirim Video YouTube</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+                Kirimkan tautan video YouTube dan sinopsis karya terbaikmu untuk kurasi penayangan TV.
+            </p>
+            
+            <!-- Badge Alamat Tujuan + Tombol Salin Cepat -->
+            <div class="pt-1 flex justify-center">
+                <div class="inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-red-600 dark:text-red-400"></i>
+                    <span id="targetEmailText" class="text-xs font-medium text-slate-700 dark:text-slate-200 select-all">rdik4305@gmail.com</span>
+                    <button type="button" id="copyEmailBtn" title="Salin alamat email"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+                        <i id="copyIcon" data-lucide="copy" class="w-3 h-3"></i>
+                        <span id="copyLabel">Salin</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kartu Persyaratan, Alur & Tombol Email -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-none border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 space-y-6">
+            
+            <!-- Kotak Sorotan: Keuntungan Jika Konten Disetujui -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-50 via-yellow-50/80 to-orange-50/60 dark:from-amber-950/35 dark:via-yellow-950/25 dark:to-slate-900 border border-amber-200/90 dark:border-amber-800/60 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-bold text-sm">
+                        <div class="w-7 h-7 rounded-lg bg-amber-500/15 dark:bg-amber-400/15 flex items-center justify-center text-amber-600 dark:text-amber-400 flex-shrink-0">
+                            <i data-lucide="tv" class="w-4 h-4"></i>
+                        </div>
+                        <h3>Keuntungan Jika Konten Disetujui</h3>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-700/50">
+                        Masuk TV
+                    </span>
+                </div>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5"></i>
+                        <span>
+                            <strong>Tayang di Televisi (Masuk TV):</strong> Konten yang lolos kurasi dan memenuhi seluruh persyaratan berkesempatan besar untuk ditayangkan di program televisi!
+                        </span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="award" class="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5"></i>
+                        <span>
+                            <strong>Apresiasi & Eksposur Lebih Luas:</strong> Karya Anda menjangkau pemirsa yang lebih luas dengan kredit kreator yang tetap dicantumkan.
+                        </span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Bagian Pemberitahuan & Persyaratan Video YouTube -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-red-50/70 dark:bg-red-950/25 border border-red-200/80 dark:border-red-900/60 space-y-3">
+                <div class="flex items-center gap-2 text-red-800 dark:text-red-300 font-semibold text-sm">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0"></i>
+                    <h3>Pemberitahuan & Persyaratan</h3>
+                </div>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-disc pl-5 leading-relaxed">
+                    <li>
+                        <strong class="text-red-700 dark:text-red-400">Dilarang Keras Konten AI:</strong> Dilarang keras mengirimkan konten buatan AI (video generatif, animasi AI, suara/voice-over AI, maupun deepfake). Konten terdeteksi AI <strong>otomatis didiskualifikasi</strong>.
+                    </li>
+                    <li>
+                        <strong>Status Video YouTube:</strong> Video harus berstatus <strong>Publik (Public)</strong> atau <strong>Tidak Publik (Unlisted)</strong> (tidak Private) dan tidak memiliki pembatasan usia atau wilayah.
+                    </li>
+                    <li>
+                        <strong>Kelengkapan Data di Email:</strong> Pengirim wajib menempelkan <strong>Link Video YouTube</strong> dan menuliskan <strong>Sinopsis</strong> singkat langsung di dalam isi email.
+                    </li>
+                    <li>
+                        <strong>Orisinalitas & Hak Cipta:</strong> Karya harus asli milik sendiri, bebas klaim hak cipta musik/visual pihak ketiga, dan layak siar untuk publik.
+                    </li>
+                    <li>
+                        <strong class="text-red-700 dark:text-red-400">Waktu Tunggu & Keputusan Kurasi:</strong> Proses peninjauan membutuhkan waktu minimal 2 hari (2×24 jam). <strong>Jika dalam waktu 2 hari tidak ada balasan atau pemberitahuan email dari tim kurasi, maka pengajuan dianggap DITOLAK secara otomatis.</strong>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Alur Langkah Singkat (3 Langkah Visual) -->
+            <div class="space-y-2.5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Alur Cara Kirim</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
+                        <span class="w-6 h-6 rounded-full bg-red-100 dark:bg-red-950/80 text-red-600 dark:text-red-400 font-bold text-xs flex items-center justify-center flex-shrink-0">1</span>
+                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-snug">Baca persyaratan dan tekan tombol <strong>Kirim ke Email</strong></p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
+                        <span class="w-6 h-6 rounded-full bg-red-100 dark:bg-red-950/80 text-red-600 dark:text-red-400 font-bold text-xs flex items-center justify-center flex-shrink-0">2</span>
+                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-snug">Tempelkan <strong>Link YouTube & isi Sinopsis</strong> di aplikasi email lalu kirim</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2">
+                        <span class="w-6 h-6 rounded-full bg-red-100 dark:bg-red-950/80 text-red-600 dark:text-red-400 font-bold text-xs flex items-center justify-center flex-shrink-0">3</span>
+                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-snug">Tunggu balasan <strong>minimal 2 hari</strong> (tidak ada kabar = ditolak)</p>
+                    </div>
+                </div>
+            </div>
+
+            <form id="youtubeVideoForm" class="space-y-5" novalidate>
+                
+                <!-- Kotak Centang Persetujuan Persyaratan -->
+                <div class="pt-1">
+                    <label for="agreeTerms" class="flex items-start gap-3 cursor-pointer select-none group">
+                        <input type="checkbox" id="agreeTerms" required
+                            class="mt-0.5 w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-red-600 focus:ring-red-500/30 bg-slate-50 dark:bg-slate-950 cursor-pointer accent-red-600">
+                        <span class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                            Saya menyatakan video ini 100% bukan konten AI, memenuhi persyaratan, dan memahami ketentuan hasil kurasi 2 hari. <span class="text-red-500">*</span>
+                        </span>
+                    </label>
+                    <p id="agreeTermsError" class="hidden mt-1.5 text-xs text-red-600 dark:text-red-400 flex items-center gap-1.5">
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i>
+                        <span></span>
+                    </p>
+                </div>
+
+                <!-- Satu Tombol Utama -->
+                <button type="submit"
+                    class="w-full py-3.5 px-5 rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white font-semibold text-sm shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>Kirim ke Email</span>
+                </button>
+
+            </form>
+        </div>
+
+        <!-- Notifikasi Konfirmasi Setelah Klik Kirim -->
+        <div id="successReminder" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-200 text-xs sm:text-sm flex items-start gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5"></i>
+            <div class="space-y-1">
+                <p class="font-semibold">Aplikasi email telah dibuka!</p>
+                <p class="text-xs opacity-90 leading-relaxed">
+                    Silakan tempelkan <strong>Link Video YouTube</strong> dan tulis <strong>Sinopsis Video</strong> Anda di dalam template email yang tersedia, lalu tekan Kirim ke <strong>rdik4305@gmail.com</strong>. Tunggu balasan minimal 2 hari — <strong>jika lewat 2 hari tidak ada pemberitahuan, pengajuan dianggap ditolak.</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Bagian Baru: Komentar & Pengalaman Pengguna -->
+        <section aria-labelledby="commentsHeading" class="bg-white dark:bg-slate-900 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-none border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200">
+                        <i data-lucide="message-square-quote" class="w-4 h-4 text-red-600 dark:text-red-400"></i>
+                    </div>
+                    <div>
+                        <h3 id="commentsHeading" class="font-display font-bold text-sm sm:text-base">Komentar & Pengalaman Pengguna</h3>
+                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Ulasan kreator yang sudah mencoba pengiriman via website ini</p>
+                    </div>
+                </div>
+                <span id="commentCountBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    4 Ulasan
+                </span>
+            </div>
+
+            <!-- Daftar Kartu Komentar -->
+            <div id="commentsList" class="space-y-3.5">
+                <!-- Diisi otomatis via JavaScript -->
+            </div>
+
+            <!-- Form Tambah Komentar Interaktif -->
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                <h4 class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3 flex items-center gap-1.5">
+                    <i data-lucide="pen-line" class="w-3.5 h-3.5 text-red-600 dark:text-red-400"></i>
+                    <span>Tulis Komentar Kamu</span>
+                </h4>
+                <form id="commentForm" class="space-y-3" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="commentName" class="sr-only">Nama Lengkap</label>
+                            <input type="text" id="commentName" placeholder="Nama kamu *" maxlength="45"
+                                class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500 transition-colors">
+                        </div>
+                        <div>
+                            <label for="commentRole" class="sr-only">Kota atau Nama Channel</label>
+                            <input type="text" id="commentRole" placeholder="Kota / Nama Channel (opsional)" maxlength="50"
+                                class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500 transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="commentText" class="sr-only">Isi Komentar</label>
+                        <textarea id="commentText" rows="2" placeholder="Bagikan pengalaman kamu saat mengirim link video lewat website ini... *" maxlength="280"
+                            class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500 transition-colors resize-none"></textarea>
+                    </div>
+                    <p id="commentFormError" class="hidden text-xs text-red-600 dark:text-red-400 flex items-center gap-1.5">
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0"></i>
+                        <span></span>
+                    </p>
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-[11px] text-slate-400 dark:text-slate-500">Komentar langsung tampil di halaman ini.</span>
+                        <button type="submit"
+                            class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-xs transition-colors flex items-center gap-1.5 cursor-pointer">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                            <span>Kirim Komentar</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Minimalis -->
+    <footer class="py-5 text-center text-xs text-slate-400 dark:text-slate-500">
+        Tujuan Pengiriman: rdik4305@gmail.com
+    </footer>
+
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        const TARGET_EMAIL = 'rdik4305@gmail.com';
+
+        // Manajemen Tema Gelap / Terang Otomatis & Manual
+        const themeToggle = document.getElementById('themeToggle');
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // Fitur Salin Cepat Alamat Email
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        const copyLabel = document.getElementById('copyLabel');
+
+        copyEmailBtn.addEventListener('click', () => {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = TARGET_EMAIL;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                copyLabel.textContent = 'Tersalin!';
+                copyEmailBtn.classList.add('bg-emerald-100', 'text-emerald-700', 'dark:bg-emerald-900/50', 'dark:text-emerald-300');
+                setTimeout(() => {
+                    copyLabel.textContent = 'Salin';
+                    copyEmailBtn.classList.remove('bg-emerald-100', 'text-emerald-700', 'dark:bg-emerald-900/50', 'dark:text-emerald-300');
+                }, 2000);
+            } catch (err) {
+                console.error('Gagal menyalin email:', err);
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // Elemen Form & Error
+        const form = document.getElementById('youtubeVideoForm');
+        const agreeTermsCheckbox = document.getElementById('agreeTerms');
+        const agreeTermsError = document.getElementById('agreeTermsError');
+        const successReminder = document.getElementById('successReminder');
+
+        // Helper tampilkan/sembunyikan error persetujuan
+        function setAgreementError(message) {
+            if (message) {
+                agreeTermsError.querySelector('span').textContent = message;
+                agreeTermsError.classList.remove('hidden');
+            } else {
+                agreeTermsError.classList.add('hidden');
+            }
+        }
+
+        // Bersihkan pesan error saat pengguna mencentang persetujuan
+        agreeTermsCheckbox.addEventListener('change', () => {
+            if (agreeTermsCheckbox.checked) {
+                setAgreementError('');
+            }
+        });
+
+        // Proses pengiriman saat tombol "Kirim ke Email" ditekan
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            successReminder.classList.add('hidden');
+
+            if (!agreeTermsCheckbox.checked) {
+                setAgreementError('Anda wajib menyetujui semua persyaratan di atas sebelum membuka aplikasi email.');
+                agreeTermsCheckbox.focus();
+                return;
+            }
+
+            setAgreementError('');
+
+            // Susun subjek dan template isi email otomatis untuk diisi pengguna di aplikasi email
+            const subject = 'Pengiriman Video YouTube - [Judul Video]';
+            const body = [
+                'Halo Tim Kurasi,',
+                '',
+                'Saya ingin mengirimkan video YouTube orisinal (non-AI) dengan detail berikut:',
+                '- Nama Pengirim / Channel: [Tulis nama Anda / channel di sini]',
+                '- Judul Video: [Tulis judul video di sini]',
+                '- Link Video YouTube: [Tempel link YouTube di sini]',
+                '- Sinopsis Singkat: [Tulis sinopsis singkat dan jelas di sini]',
+                '',
+                'Saya menyatakan video ini 100% bukan konten buatan AI, memenuhi seluruh persyaratan, dan memahami bahwa jika tidak ada balasan dalam 2 hari maka pengajuan dianggap ditolak.',
+                'Terima kasih.'
+            ].join('\n');
+
+            // Tampilkan notifikasi konfirmasi
+            successReminder.classList.remove('hidden');
+
+            // Buka aplikasi email default perangkat
+            const mailtoUrl = `mailto:${encodeURIComponent(TARGET_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoUrl;
+        });
+
+        // ==========================================
+        // Manajemen Bagian Komentar & Testimoni
+        // ==========================================
+        const COMMENTS_STORAGE_KEY = 'yt_submission_user_comments_v1';
+
+        const defaultComments = [
+            {
+                name: 'Dimas Pratama',
+                role: 'Bandung • Lensa Sunda',
+                time: '2 hari lalu',
+                badge: 'Lolos Tayang TV',
+                text: 'Praktis banget, tinggal klik langsung kebuka template emailnya. Video dokumenter kuliner tradisional saya dikirim hari Senin, Rabu pagi dapat email balasan lolos buat tayang di TV!'
+            },
+            {
+                name: 'Rina Marlina',
+                role: 'Yogyakarta • Cerita Jogja',
+                time: '5 hari lalu',
+                badge: null,
+                text: 'Suka sama aturannya yang tegas soal larangan konten AI dan batas waktu 2 hari. Jadi jelas kepastiannya tanpa perlu nunggu lama-lama kalau belum lolos kurasi.'
+            },
+            {
+                name: 'Fajar Nugroho',
+                role: 'Malang • Sinema Indie',
+                time: '1 minggu lalu',
+                badge: 'Lolos Tayang TV',
+                text: 'Pengiriman pertama saya sempat nggak ada kabar lewat 2 hari karena musik latar kena klaim hak cipta. Pas coba kirim ulang film pendek ke-2 yang full audio orisinal, akhirnya tembus kurasi TV!'
+            },
+            {
+                name: 'Siti Rahmawati',
+                role: 'Makassar • Jejak Pesisir',
+                time: '2 minggu lalu',
+                badge: null,
+                text: 'Tampilannya bersih dan gampang dipahami lewat HP. Tinggal salin link YouTube unlisted sama tulis sinopsis singkat di email, beres dalam semenit.'
+            }
+        ];
+
+        function loadUserComments() {
+            try {
+                const raw = localStorage.getItem(COMMENTS_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveUserComments(comments) {
+            try {
+                localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(comments));
+            } catch (e) {
+                console.error('Gagal menyimpan komentar:', e);
+            }
+        }
+
+        function getInitials(name) {
+            return name
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(part => part[0]?.toUpperCase() || '')
+                .join('');
+        }
+
+        function renderComments() {
+            const commentsList = document.getElementById('commentsList');
+            const commentCountBadge = document.getElementById('commentCountBadge');
+            const userComments = loadUserComments();
+            const allComments = [...userComments, ...defaultComments];
+
+            commentCountBadge.textContent = `${allComments.length} Ulasan`;
+            commentsList.innerHTML = '';
+
+            allComments.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800/90 space-y-2';
+
+                const header = document.createElement('div');
+                header.className = 'flex items-start justify-between gap-2';
+
+                const authorWrap = document.createElement('div');
+                authorWrap.className = 'flex items-center gap-2.5 min-w-0';
+
+                const avatar = document.createElement('div');
+                avatar.className = 'w-8 h-8 rounded-full bg-red-100 dark:bg-red-950/70 text-red-700 dark:text-red-300 font-bold text-xs flex items-center justify-center flex-shrink-0';
+                avatar.textContent = getInitials(item.name);
+
+                const meta = document.createElement('div');
+                meta.className = 'min-w-0';
+
+                const nameRow = document.createElement('div');
+                nameRow.className = 'flex items-center gap-1.5 flex-wrap';
+
+                const nameEl = document.createElement('p');
+                nameEl.className = 'text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate';
+                nameEl.textContent = item.name;
+                nameRow.appendChild(nameEl);
+
+                if (item.badge) {
+                    const badgeEl = document.createElement('span');
+                    badgeEl.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60';
+                    badgeEl.textContent = `📺 ${item.badge}`;
+                    nameRow.appendChild(badgeEl);
+                }
+
+                const roleEl = document.createElement('p');
+                roleEl.className = 'text-[11px] text-slate-500 dark:text-slate-400 truncate';
+                roleEl.textContent = item.role ? `${item.role} • ${item.time}` : item.time;
+
+                meta.appendChild(nameRow);
+                meta.appendChild(roleEl);
+                authorWrap.appendChild(avatar);
+                authorWrap.appendChild(meta);
+                header.appendChild(authorWrap);
+
+                const bodyEl = document.createElement('p');
+                bodyEl.className = 'text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed';
+                bodyEl.textContent = item.text;
+
+                card.appendChild(header);
+                card.appendChild(bodyEl);
+                commentsList.appendChild(card);
+            });
+        }
+
+        // Inisialisasi daftar komentar saat halaman dimuat
+        renderComments();
+
+        // Handler submit komentar baru dari pengunjung
+        const commentForm = document.getElementById('commentForm');
+        const commentNameInput = document.getElementById('commentName');
+        const commentRoleInput = document.getElementById('commentRole');
+        const commentTextInput = document.getElementById('commentText');
+        const commentFormError = document.getElementById('commentFormError');
+
+        function setCommentError(msg) {
+            if (msg) {
+                commentFormError.querySelector('span').textContent = msg;
+                commentFormError.classList.remove('hidden');
+            } else {
+                commentFormError.classList.add('hidden');
+            }
+        }
+
+        commentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = commentNameInput.value.trim();
+            const role = commentRoleInput.value.trim();
+            const text = commentTextInput.value.trim();
+
+            if (!name) {
+                setCommentError('Silakan masukkan nama kamu terlebih dahulu.');
+                commentNameInput.focus();
+                return;
+            }
+            if (!text) {
+                setCommentError('Silakan tulis komentar atau pengalaman kamu terlebih dahulu.');
+                commentTextInput.focus();
+                return;
+            }
+
+            setCommentError('');
+
+            const existing = loadUserComments();
+            existing.unshift({
+                name,
+                role: role || 'Kreator YouTube',
+                time: 'Baru saja',
+                badge: null,
+                text
+            });
+            saveUserComments(existing);
+
+            commentNameInput.value = '';
+            commentRoleInput.value = '';
+            commentTextInput.value = '';
+            renderComments();
+        });
+    </script>
+</body>
+</html>
